@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Desk Essencial por Zacarias F. O.</title>
+    
+    <!-- Usei o Tailwind CSS para que o design ficasse profissional sem muito esforço. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Este é um pequeno truque para fazer o conteúdo "aparecer" de forma suave */
+        .solution-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+        }
+
+        .solution-content.active {
+            max-height: 500px; /* Suficiente para mostrar a solução completa */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        /* Usar uma fonte moderna como a Inter torna o texto mais legível e com aspeto profissional */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Vamos criar a estrutura principal do nosso "painel" de suporte -->
+    <div class="max-w-3xl w-full bg-white rounded-xl shadow-2xl p-8 md:p-12 space-y-6 border-b-4 border-indigo-500">
+        <header class="text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Help Desk Essencial</h1>
+            <p class="mt-2 text-gray-600">Um guia interativo de resolução de problemas para o meu portfólio.</p>
+            <p class="text-sm text-gray-500 mt-1">Criado por: Zacarias Fernando de Oliveira</p>
+        </header>
+
+        <!-- Aqui é a lista de problemas. Cada secção é um "cartão" que se expande. -->
+        <div class="space-y-4">
+
+            <!-- Card para o problema: Internet não funciona -->
+            <div class="bg-gray-50 rounded-lg border border-gray-200 shadow-sm transition-transform hover:shadow-lg hover:-translate-y-1">
+                <button class="w-full flex justify-between items-center p-5 focus:outline-none" data-target="internet-solution">
+                    <span class="font-semibold text-lg text-left">Não consigo aceder à Internet.</span>
+                    <svg class="w-6 h-6 text-indigo-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="internet-solution" class="solution-content">
+                    <div class="p-5 border-t border-gray-200">
+                        <h3 class="font-bold text-gray-700 mb-3">Passos de Resolução:</h3>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-2">
+                            <li>Verifique se o cabo de rede está firmemente ligado ao computador e ao router.</li>
+                            <li>Reinicie o seu router/modem. Desligue-o da tomada, aguarde 30 segundos e volte a ligar.</li>
+                            <li>Verifique as luzes no seu router. Se a luz "Internet" ou "Online" estiver vermelha ou apagada, o problema pode ser do seu fornecedor de serviço.</li>
+                            <li>Teste a ligação com um cabo de rede diferente, se possível.</li>
+                            <li>Se estiver a usar Wi-Fi, tente ligar-se com um cabo de rede para descartar problemas de sinal sem fios.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card para o problema: Impressora não imprime -->
+            <div class="bg-gray-50 rounded-lg border border-gray-200 shadow-sm transition-transform hover:shadow-lg hover:-translate-y-1">
+                <button class="w-full flex justify-between items-center p-5 focus:outline-none" data-target="printer-solution">
+                    <span class="font-semibold text-lg text-left">A impressora não está a imprimir.</span>
+                    <svg class="w-6 h-6 text-indigo-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="printer-solution" class="solution-content">
+                    <div class="p-5 border-t border-gray-200">
+                        <h3 class="font-bold text-gray-700 mb-3">Passos de Resolução:</h3>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-2">
+                            <li>Verifique se a impressora está ligada e sem erros no painel (ex: falta de tinta, papel encravado).</li>
+                            <li>Reinicie o computador e a impressora.</li>
+                            <li>Verifique se o cabo USB ou a ligação Wi-Fi estão corretos.</li>
+                            <li>Limpe a fila de impressão. No Windows, vá a "Definições > Dispositivos > Impressoras & Scanners", clique na impressora e escolha "Abrir fila".</li>
+                            <li>Tente desinstalar e reinstalar o driver da impressora.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card para o problema: Computador lento -->
+            <div class="bg-gray-50 rounded-lg border border-gray-200 shadow-sm transition-transform hover:shadow-lg hover:-translate-y-1">
+                <button class="w-full flex justify-between items-center p-5 focus:outline-none" data-target="slow-pc-solution">
+                    <span class="font-semibold text-lg text-left">O computador está muito lento.</span>
+                    <svg class="w-6 h-6 text-indigo-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="slow-pc-solution" class="solution-content">
+                    <div class="p-5 border-t border-gray-200">
+                        <h3 class="font-bold text-gray-700 mb-3">Passos de Resolução:</h3>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-2">
+                            <li>Feche programas e abas do navegador que não está a usar.</li>
+                            <li>Verifique no "Gestor de Tarefas" (Windows) ou "Monitor de Atividade" (macOS) qual o programa que está a consumir mais recursos (CPU, RAM).</li>
+                            <li>Reinicie o computador. Isto liberta a memória RAM e fecha processos desnecessários.</li>
+                            <li>Execute uma análise de vírus e malware.</li>
+                            <li>Limpe o disco rígido, removendo ficheiros temporários e programas que já não usa.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card para o problema: Esquecimento de palavra-passe -->
+            <div class="bg-gray-50 rounded-lg border border-gray-200 shadow-sm transition-transform hover:shadow-lg hover:-translate-y-1">
+                <button class="w-full flex justify-between items-center p-5 focus:outline-none" data-target="password-solution">
+                    <span class="font-semibold text-lg text-left">Esqueci-me da minha palavra-passe.</span>
+                    <svg class="w-6 h-6 text-indigo-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="password-solution" class="solution-content">
+                    <div class="p-5 border-t border-gray-200">
+                        <h3 class="font-bold text-gray-700 mb-3">Passos de Resolução:</h3>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-2">
+                            <li>Utilize a funcionalidade de "Recuperar palavra-passe" ou "Esqueceu-se da sua palavra-passe?" que a maioria dos serviços oferece.</li>
+                            <li>Verifique o seu e-mail para encontrar o link de redefinição de palavra-passe.</li>
+                            <li>Se estiver a redefinir a palavra-passe do sistema operativo, pode ser necessário um CD/Pen drive de recuperação.</li>
+                            <li>Tente a sua palavra-passe antiga ou variantes dela.</li>
+                            <li>Lembre-se de utilizar uma palavra-passe forte e única para cada serviço no futuro.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Seleciona todos os botões que têm o atributo data-target
+            const buttons = document.querySelectorAll('[data-target]');
+            
+            // Adiciona um evento de clique a cada botão para expandir a solução
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.getAttribute('data-target');
+                    const solutionDiv = document.getElementById(targetId);
+
+                    // Alterna a classe 'active' para controlar a animação
+                    solutionDiv.classList.toggle('active');
+
+                    // Gira a seta para mostrar se a secção está aberta ou fechada
+                    const icon = button.querySelector('svg');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
